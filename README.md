@@ -58,6 +58,12 @@ rockusb-windows.exe --help
   `0x4` own address (default `0x7`), `loop` repetitions (default `1`). The
   device runs the test synchronously; duration depends on RAM size (e.g. about
   270 seconds for 2 GB) and can be tens of minutes on large RAM.
+  **Requirements**: TEST_EXTEND (0x85) is supported by stock Rockchip firmware
+  only in **MaskROM mode**. Stock Rockchip `usbplug` does **not** implement it;
+  to use `ddrt` in loader mode, the usbplug must be built with the TEST_EXTEND
+  command handler added (e.g. `f_memtest.c`).
+- `chip-info`, `flash-id` and `flash-info` require the device to be in
+  **loader mode** (usbplug/u-boot running), not MaskROM.
 - Set `ROCKUSB_DEBUG=1` in the same terminal session to dump bulk-in/bulk-out
   transfers.
 - Other transports: `cargo run --example rockusb --features nusb` and
@@ -75,9 +81,10 @@ rockusb-windows.exe --help
   commands).
 - If a session is aborted with an I/O error, power-cycle the device to re-enter
   MaskROM/loader mode.
-- `chip-info` / `flash-id` may time out under `rockusb.sys`; this is a known
-  limitation of the official driver and also happens with the original Rockchip
-  Windows tool.
+- `chip-info`, `flash-id` and `flash-info` only work in **loader mode** (not
+  MaskROM). Under `rockusb.sys` they may time out; this is a known limitation
+  of the official driver and also happens with the original Rockchip Windows
+  tool.
 
 ## Relationship to upstream and credits
 
